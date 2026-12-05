@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ミライ先生の投資・NISA教室</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2b4f;--sub:#5b6785;--line:#dde2ee;--mint:#1f8f7c;--mintbg:#e0f4ef;--sun:#f2b84b;--bad:#c4473a;--badbg:#fbe9e6;--board:#1f5a4d;--boardtx:#f4f8f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121828;--card:#1b2338;--ink:#e8ecf7;--sub:#9aa6c4;--line:#2d3752;--mint:#4cc2ac;--mintbg:#173a36;--sun:#f2b84b;--bad:#ef8579;--badbg:#3b2223;--board:#17463c;--boardtx:#f1f7f3}}
+:root[data-theme="dark"]{--bg:#121828;--card:#1b2338;--ink:#e8ecf7;--sub:#9aa6c4;--line:#2d3752;--mint:#4cc2ac;--mintbg:#173a36;--sun:#f2b84b;--bad:#ef8579;--badbg:#3b2223;--board:#17463c;--boardtx:#f1f7f3}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.8;font-size:16px}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.board{background:var(--board);color:var(--boardtx);border-radius:18px;padding:22px 20px;border:6px solid #b98a54;margin-bottom:18px}
+.board h1{margin:0 0 6px;font-size:1.5rem;font-weight:900;letter-spacing:.02em}
+.board p{margin:0;opacity:.92;font-size:.95rem}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:0 0 6px}
+.prog i{display:block;height:100%;background:var(--mint);width:0;transition:width .4s}
+.pt{font-size:.85rem;color:var(--sub);margin-bottom:16px}
+nav{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
+nav button{flex:1;min-width:max-content;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+nav button[aria-selected=true]{border-color:var(--mint);background:var(--mintbg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.list{display:grid;gap:10px}
+.les{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.les .ic{font-size:1.7rem;width:44px;text-align:center}
+.les b{display:block}.les span{font-size:.85rem;color:var(--sub)}
+.les .ck{margin-left:auto;font-weight:900;color:var(--mint)}
+.say{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.face{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:1.7rem}
+.bub{background:var(--card);border:2px solid var(--line);border-radius:6px 18px 18px 18px;padding:14px 16px;flex:1}
+.bub h2{margin:0 0 6px;font-size:1.15rem}
+.bub p{margin:0 0 8px}.bub p:last-child{margin:0}
+.key{background:var(--mintbg);border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:500}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.btn{padding:11px 20px;border-radius:12px;border:0;background:var(--mint);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.g{background:transparent;color:var(--sub);border:2px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:default}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--mint);background:var(--mintbg)}.opt.ng{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:10px;font-size:.95rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:1.1rem}
+label{display:block;font-weight:700;margin-top:12px}
+label output{float:right;color:var(--mint)}
+input[type=range]{width:100%;accent-color:var(--mint)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.res div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:.85rem;color:var(--sub)}
+.res b{display:block;font-size:1.15rem;color:var(--ink)}
+.res .hi{background:var(--mintbg)}
+svg{width:100%;height:auto;display:block;margin-top:12px}
+.note{font-size:.8rem;color:var(--sub);margin-top:12px}
+.gl dt{font-weight:700;margin-top:10px}.gl dd{margin:0;color:var(--sub)}
+.limit{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:10px 0;font-size:.8rem;font-weight:700;color:#fff}
+.limit span{display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="board">
+    <h1>ミライ先生の投資・NISA教室</h1>
+    <p>はじめての人でも大丈夫。6つの授業を、1回5分ずつ。</p>
+  </header>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="pt" id="pt"></div>
+  <nav role="tablist">
+    <button role="tab" data-t="learn" aria-selected="true">授業</button>
+    <button role="tab" data-t="sim" aria-selected="false">積立シミュレーター</button>
+    <button role="tab" data-t="gl" aria-selected="false">用語集</button>
+  </nav>
+  <main id="main"></main>
+  <p class="note">※学習用の一般的な情報です。特定の商品の推奨や将来の成果の保証ではありません。制度の内容は変わることがあるため、口座を開く前に金融庁・証券会社の最新情報を確認してください。投資は元本割れの可能性があります。最終判断はご自身で、必要なら専門家にご相談ください。</p>
+</div>
+<script>
+var L=[
+{ic:"💴",t:"なぜ投資するの？",s:"貯金だけで足りない理由",p:[
+["お金の価値は少しずつ下がる","物価が上がると、同じ1万円で買えるものが減ります。これがインフレです。預金の利息が物価の上昇より低いと、お金の購買力は目減りします。"],
+["投資は「お金に働いてもらう」方法","企業の成長や利子の一部を、出資者として受け取る仕組みです。時間をかけるほど、増えた分がさらに増える「複利」の効果が大きくなります。"],
+["ただし、増える保証はありません","投資の価値は上下します。だから最初に決めておくのは「いつ使うお金か」。すぐ使うお金は預金、10年以上使わないお金だけを投資に回します。"]],
+k:"すぐ使うお金は預金、長く寝かせられるお金だけ投資。",
+q:{q:"投資に回してよいお金として、最も適切なのは？",o:["来月の家賃","10年以上使う予定のない余裕資金","友人に借りたお金"],a:1,e:"価格は短期的に下がることがあります。使う時期が先の余裕資金なら、下落しても待つことができます。"}},
+{ic:"🧺",t:"投資の基本：リスクと分散",s:"株・債券・投資信託",p:[
+["リスク＝危険、ではなく「ブレ幅」","投資でいうリスクは、価格が上下する幅のことです。リターン（期待できる増え方）が大きいものほど、ブレ幅も大きい傾向があります。"],
+["主な商品","株式は企業の一部を持つもの。債券は国や企業にお金を貸すもの。投資信託は、多くのお金をまとめて専門家が多数の株や債券に分散して運用する商品です。"],
+["卵を一つのカゴに盛らない","1社の株だけだと、その会社が不振なら大きく損をします。多くの企業・国・時期に分けると、一部が下がっても全体への影響を小さくできます。"]],
+k:"初心者は、1つに賭けず「分散」された投資信託から。",
+q:{q:"分散投資の目的は？",o:["必ず利益を出すため","一つの値下がりが全体に与える影響を小さくするため","手数料をゼロにするため"],a:1,e:"分散しても損失がゼロになるわけではありませんが、特定の失敗の影響を和らげられます。"}},
+{ic:"🎁",t:"新NISAの仕組み",s:"運用益が非課税になる制度",p:[
+["NISAとは","通常、投資の利益には約20.315%の税金がかかります。NISA口座の中で得た利益は、この税金が非課税になります。"],
+["2つの枠（2024年〜）","つみたて投資枠：年120万円まで。成長投資枠：年240万円まで。両方を使うと年360万円まで投資できます。"],
+["生涯の上限と期限","非課税で保有できる元本の上限は生涯1,800万円（うち成長投資枠は1,200万円まで）。保有期間に期限はありません。売却すると、その分の枠は翌年以降に再利用できます。"]],
+k:"年360万円・生涯1,800万円まで、利益に税金がかからない。",
+q:{q:"新NISAの2つの枠を合わせた年間の投資上限は？",o:["年120万円","年240万円","年360万円"],a:2,e:"つみたて120万円＋成長240万円＝年360万円です。生涯上限は1,800万円です。"}},
+{ic:"🔍",t:"何を買えばいい？",s:"インデックス投資と手数料",p:[
+["インデックスファンドとは","日経平均や全世界株式などの指数に連動するように運用される投資信託です。1本で数百〜数千社に分散できます。"],
+["手数料（信託報酬）を見る","投資信託は保有している間、毎年手数料がかかります。同じような商品なら、手数料が低いほど手元に残るお金が増えます。"],
+["つみたて投資枠の対象商品","つみたて投資枠で買えるのは、長期の積立に向くと国が基準で選んだ商品に限られます。まずはここから選ぶと、極端に高コストな商品を避けられます。"]],
+k:"迷ったら、低コストで広く分散されたインデックスファンド。",
+q:{q:"同じような内容の投資信託を比べるとき、注目したい点は？",o:["名前が派手なもの","信託報酬（手数料）の低さ","CMをよく見るもの"],a:1,e:"手数料は毎年確実にかかるコストです。長期ほど差が大きくなります。"}},
+{ic:"🌱",t:"続け方のコツ",s:"積立と暴落への備え",p:[
+["毎月同じ金額を積み立てる","価格が高い月は少なく、安い月は多くの口数を買うことになり、購入タイミングが分散されます。これをドルコスト平均法と呼びます。"],
+["先に「生活防衛資金」","病気や失業に備え、生活費の3〜6か月分程度を預金で確保してから投資を始めると、下落時に慌てて売らずに済みます。"],
+["下がっても慌てない","長く続けると、価格が大きく下がる時期は必ずあります。下落時に売って損を確定させず、積立を続けられる金額から始めましょう。"]],
+k:"無理のない金額を、長く、淡々と。",
+q:{q:"投資を始める前に準備しておきたいものは？",o:["生活防衛資金","借金してでも多めの元手","値上がりしそうな銘柄の噂"],a:0,e:"生活費を預金で確保しておけば、相場が下がっても投資を続けやすくなります。"}},
+{ic:"🛡️",t:"始める手順と注意点",s:"口座開設から詐欺対策まで",p:[
+["始める流れ","① 証券会社などでNISA口座を開く（本人確認と、数日〜数週間の審査があります）② 毎月の積立額を決める ③ 商品を選んで積立設定。口座は1人1つの金融機関で利用します。"],
+["「必ず儲かる」は詐欺のサイン","元本保証・高利回りをうたう勧誘、SNSやメッセージアプリで知らない人から届く投資話、個人的に送金を求める話は、まず疑ってください。"],
+["相談先","不安なときは、金融庁の「登録業者の検索」で業者が登録されているか確認し、国民生活センターの消費者ホットライン（188）にも相談できます。"]],
+k:"「必ず儲かる」と言われたら、立ち止まる。",
+q:{q:"次のうち、投資詐欺の典型的なサインは？",o:["元本保証で年20%の利回り","金融庁に登録された業者の説明","低コストのインデックスファンド"],a:0,e:"元本保証で高い利回りを約束する投資は、現実にはほぼ存在しません。"}}
+];
+var G=[["インフレ","物価が上がり、お金の価値が下がること。"],["複利","増えた利益にもさらに利益がつく効果。"],["リターン","投資で得られる収益、またその期待。"],["リスク","価格の上下のブレ幅。"],["分散投資","複数の資産・地域・時期に分けて投資すること。"],["投資信託","多くの人のお金をまとめて運用する商品。"],["インデックスファンド","指数に連動する運用を目指す投資信託。"],["信託報酬","投資信託を持つ間、毎年かかる手数料。"],["ETF","証券取引所で株のように売買できる投資信託。"],["ドルコスト平均法","一定額を定期的に買い続ける方法。"],["生活防衛資金","病気や失業に備えて預金で持つお金。"],["元本割れ","投資した金額より価値が下がること。"]];
+var done=[],tab="learn",cur=null,step=0;
+try{done=JSON.parse(localStorage.getItem("nisa_done")||"[]")}catch(e){done=[]}
+function save(){try{localStorage.setItem("nisa_done",JSON.stringify(done))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function prog(){var n=done.length;$("bar").style.width=(n/L.length*100)+"%";$("pt").textContent=n===L.length?"全授業クリア！おめでとうございます 🎉":n+" / "+L.length+" 授業クリア"}
+function render(){prog();var m=$("main");
+ if(tab==="sim")return sim(m);
+ if(tab==="gl"){m.innerHTML='<div class="card"><h2>用語集</h2><dl class="gl">'+G.map(function(g){return"<dt>"+g[0]+"</dt><dd>"+g[1]+"</dd>"}).join("")+"</dl></div>";return}
+ if(cur===null){m.innerHTML='<div class="say"><div class="face">👩‍🏫</div><div class="bub"><p>こんにちは、ミライ先生です。順番に進めても、気になる授業から始めてもOK。各授業の最後に、確認クイズがあります。</p></div></div><div class="list">'+L.map(function(l,i){return'<button class="les" data-i="'+i+'"><span class="ic">'+l.ic+'</span><span><b>'+(i+1)+'. '+l.t+'</b><span>'+l.s+'</span></span>'+(done.indexOf(i)>-1?'<span class="ck">✓ 完了</span>':"")+"</button>"}).join("")+"</div>";
+  m.querySelectorAll(".les").forEach(function(b){b.onclick=function(){cur=+b.dataset.i;step=0;render();scrollTo(0,0)}});return}
+ var l=L[cur];
+ if(step<l.p.length){var p=l.p[step];
+  m.innerHTML='<div class="say"><div class="face">👩‍🏫</div><div class="bub"><h2>'+p[0]+'</h2><p>'+p[1]+"</p>"+(step===l.p.length-1?'<div class="key">まとめ：'+l.k+"</div>":"")+'</div></div><div class="row"><button class="btn g" id="bk">'+(step?"戻る":"授業一覧")+'</button><button class="btn" id="nx">'+(step===l.p.length-1?"クイズへ":"次へ")+"</button></div>";
+  $("bk").onclick=function(){if(step)step--;else cur=null;render()};$("nx").onclick=function(){step++;render()};return}
+ var q=l.q;
+ m.innerHTML='<div class="say"><div class="face">👩‍🏫</div><div class="bub"><h2>確認クイズ</h2><p>'+q.q+'</p><div id="os">'+q.o.map(function(o,i){return'<button class="opt" data-i="'+i+'">'+o+"</button>"}).join("")+'</div><p class="exp" id="ex"></p></div></div><div class="row"><button class="btn g" id="bk">授業に戻る</button><button class="btn" id="nx" disabled>授業一覧へ</button></div>';
+ $("bk").onclick=function(){step=0;render()};$("nx").onclick=function(){cur=null;render()};
+ m.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,ok=i===q.a;
+  m.querySelectorAll(".opt").forEach(function(x){x.disabled=true});
+  b.classList.add(ok?"ok":"ng");if(!ok)m.querySelectorAll(".opt")[q.a].classList.add("ok");
+  $("ex").textContent=(ok?"正解です！ ":"おしい！ ")+q.e;
+  if(ok&&done.indexOf(cur)<0){done.push(cur);save();prog()}
+  $("nx").disabled=false}})}
+function yen(v){return v>=1e8?(v/1e8).toFixed(2)+"億円":Math.round(v/1e4).toLocaleString("ja-JP")+"万円"}
+function sim(m){
+ m.innerHTML='<div class="card"><h2>毎月積み立てたら、どうなる？</h2><label>毎月の積立額<output id="o1"></output></label><input type="range" id="a" min="1000" max="300000" step="1000" value="30000"><label>想定の年利（運用成績）<output id="o2"></output></label><input type="range" id="r" min="0" max="8" step="0.5" value="4"><label>積み立てる年数<output id="o3"></output></label><input type="range" id="y" min="1" max="40" step="1" value="20">'+
+ '<div class="res"><div>積み立てた元本<b id="s1"></b></div><div class="hi">NISAで運用した結果<b id="s2"></b></div><div>運用で増えた分<b id="s3"></b></div><div>課税口座だと（税引後）<b id="s4"></b></div></div><svg id="ch" viewBox="0 0 320 150" role="img" aria-label="積立の推移グラフ"></svg><p class="note">年利は仮の数字です。実際の成績は毎年上下し、マイナスになる年もあります。年利0%にして、元本だけの場合も見てみましょう。つみたて投資枠の年間上限は120万円（月10万円）、年360万円までが新NISAの上限です。税金は利益の20.315%で単純計算しています。</p></div>';
+ function calc(){var a=+$("a").value,r=+$("r").value/100,y=+$("y").value,mr=r/12,v=0,pts=[],c=0;
+  for(var i=1;i<=y*12;i++){v=(v+a)*(1+mr);c+=a;if(i%12===0)pts.push([i/12,c,v])}
+  var g=v-c,tax=g>0?g*0.20315:0;
+  $("o1").textContent=a.toLocaleString("ja-JP")+"円";$("o2").textContent=(r*100).toFixed(1)+"%";$("o3").textContent=y+"年";
+  $("s1").textContent=yen(c);$("s2").textContent=yen(v);$("s3").textContent=yen(g);$("s4").textContent=yen(v-tax);
+  var mx=v||1,pa="",pb="";
+  pts.forEach(function(p,i){var x=20+p[0]/y*290,y1=130-p[1]/mx*115,y2=130-p[2]/mx*115;pa+=(i?"L":"M")+x+" "+y1;pb+=(i?"L":"M")+x+" "+y2});
+  $("ch").innerHTML='<line x1="20" y1="130" x2="312" y2="130" stroke="var(--line)"/><path d="'+pa+'" fill="none" stroke="var(--sub)" stroke-width="2" stroke-dasharray="4 3"/><path d="'+pb+'" fill="none" stroke="var(--mint)" stroke-width="3"/><text x="20" y="12" font-size="9" fill="var(--sub)">─ 運用結果　┄ 元本</text><text x="20" y="146" font-size="9" fill="var(--sub)">0年</text><text x="288" y="146" font-size="9" fill="var(--sub)">'+y+'年</text>'}
+ ["a","r","y"].forEach(function(i){$(i).oninput=calc});calc()}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){tab=b.dataset.t;document.querySelectorAll("nav button").forEach(function(x){x.setAttribute("aria-selected",x===b)});render()}});
+render();
+</script>
+</body>
+</html>
